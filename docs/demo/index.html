@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Try ASHA Care’s community dashboard and household directory with fictional sample records.">
+<title>ASHA Care | Interactive Demo</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f4f7f5;
+  color: #172e28;
+  --ink: #172e28;
+  --muted: #466057;
+  --line: #d6e3dc;
+  --teal: #075b4c;
+  --white: #fff;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--teal); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #0b8066; outline-offset: 3px; }
+.wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+header { background: var(--white); border-bottom: 1px solid var(--line); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+.brand { display: flex; align-items: center; gap: .65rem; font-weight: 750; letter-spacing: -.02em; }
+.mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .55rem; background: var(--teal); color: white; }
+.top a { font-size: .9rem; font-weight: 650; }
+main { padding-block: clamp(1.4rem, 4vw, 3rem); }
+.hero { padding: clamp(1.4rem, 4vw, 2.7rem); border-radius: 1.25rem; background: #0b5145; color: #fff; }
+.hero p { margin: .5rem 0 0; max-width: 54ch; line-height: 1.55; color: #d0f0e5; }
+.hero .badge { margin: 0 0 .7rem; display: inline-block; padding: .25rem .65rem; border: 1px solid #6ba79a; border-radius: 1rem; color: #edfff8; font-size: .78rem; font-weight: 700; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 0; font-size: clamp(1.8rem, 4.5vw, 3.1rem); line-height: 1.05; letter-spacing: -.045em; }
+h2 { font-size: 1.25rem; letter-spacing: -.025em; margin-bottom: .4rem; }
+h3 { font-size: 1rem; margin-bottom: .4rem; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+.metric, .panel { background: var(--white); border: 1px solid var(--line); border-radius: .9rem; }
+.metric { padding: clamp(.55rem, 2.5vw, 1.3rem); margin: 0; }
+.metric dt { color: var(--muted); font-size: .86rem; line-height: 1.35; font-weight: 600; }
+.metric dd { margin: .25rem 0 0; font-size: clamp(1.45rem, 4vw, 2rem); font-weight: 740; }
+.grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.panel { padding: clamp(1rem, 2vw, 1.45rem); }
+.subtle { color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.toolbar { display: grid; grid-template-columns: minmax(0, 3fr) minmax(8rem, 2fr); gap: .65rem; }
+label { display: block; margin-bottom: .3rem; font-weight: 650; font-size: .85rem; }
+input, select { width: 100%; min-height: 2.65rem; padding: .5rem .6rem; border: 1px solid #a8bcb2; border-radius: .5rem; background: white; color: var(--ink); }
+.count { margin: .8rem 0 .45rem; }
+.records, .members { padding: 0; margin: 0; list-style: none; }
+.records li + li { margin-top: .45rem; }
+.record { display: flex; text-align: left; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; padding: .65rem .75rem; border: 1px solid var(--line); border-radius: .6rem; background: white; color: var(--ink); }
+.record:hover { border-color: #639789; }
+.record[aria-pressed="true"] { border-color: #168172; background: #eaf7f1; }
+.record strong, .record small { display: block; }
+.record small { margin-top: .15rem; color: var(--muted); }
+.status { display: inline-block; flex-shrink: 0; padding: .22rem .5rem; border-radius: .8rem; background: #e5f5ec; color: #176144; font-size: .75rem; font-weight: 650; }
+.status.follow { background: #fff0d9; color: #7b4b0c; }
+.detail-meta { margin-bottom: 1rem; }
+.detail-meta .status { margin-left: .4rem; }
+.members li { display: flex; justify-content: space-between; gap: .5rem; padding: .58rem 0; border-top: 1px solid var(--line); }
+.members li span:last-child { color: var(--muted); white-space: nowrap; }
+footer { padding: 1.2rem 0 2rem; font-size: .9rem; color: var(--muted); }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 380px) { .toolbar { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">✚</span> ASHA Care</div>
+    <a href="https://github.com/ZaidShaikh-2005/Asha-Care#installation">Desktop app &amp; source</a>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="overview-title">
+    <p class="badge">Interactive demo</p>
+    <h1 id="overview-title">Community dashboard</h1>
+    <p>Explore household records and member details using fictional sample data.</p>
+  </section>
+  <dl class="metrics" aria-label="Sample community totals">
+    <div class="metric"><dt>Households</dt><dd id="family-total">–</dd></div>
+    <div class="metric"><dt>Members</dt><dd id="member-total">–</dd></div>
+    <div class="metric"><dt>Household follow-ups</dt><dd id="followup-total">–</dd></div>
+  </dl>
+  <div class="grid">
+    <section class="panel" aria-labelledby="directory-title">
+      <h2 id="directory-title">Household directory</h2>
+      <p class="subtle">Search by household or member, then select a record.</p>
+      <div class="toolbar">
+        <div>
+          <label for="search">Search sample records</label>
+          <input id="search" type="search" placeholder="e.g. Sample Member 08" autocomplete="off">
+        </div>
+        <div>
+          <label for="village">Village</label>
+          <select id="village"><option value="">All villages</option></select>
+        </div>
+      </div>
+      <p id="count" class="count subtle" role="status"></p>
+      <ul id="records" class="records"></ul>
+      <noscript>Enable JavaScript to browse the sample directory.</noscript>
+    </section>
+    <section class="panel" aria-labelledby="detail-title" aria-live="polite">
+      <h2 id="detail-title">Household details</h2>
+      <p id="detail-meta" class="detail-meta subtle"></p>
+      <h3 id="member-title">Members</h3>
+      <ul id="members" class="members" aria-labelledby="member-title"></ul>
+    </section>
+  </div>
+</main>
+<footer class="wrap">ASHA Care by <a href="https://github.com/ZaidShaikh-2005">Zaid Shaikh</a></footer>
+<script>
+'use strict';
+const households = [
+  { id: '01', village: 'Sample Village A', followUp: false, members: [[1, 46], [2, 41], [3, 16]] },
+  { id: '02', village: 'Sample Village A', followUp: true, members: [[4, 63], [5, 58]] },
+  { id: '03', village: 'Sample Village B', followUp: false, members: [[6, 35], [7, 32], [8, 9]] },
+  { id: '04', village: 'Sample Village B', followUp: true, members: [[9, 51], [10, 22]] },
+  { id: '05', village: 'Sample Village C', followUp: false, members: [[11, 37], [12, 6]] }
+];
+const search = document.querySelector('#search');
+const village = document.querySelector('#village');
+const records = document.querySelector('#records');
+const count = document.querySelector('#count');
+const detailTitle = document.querySelector('#detail-title');
+const detailMeta = document.querySelector('#detail-meta');
+const memberTitle = document.querySelector('#member-title');
+const members = document.querySelector('#members');
+let selected = households[0];
+
+function memberName(number) {
+  return 'Sample Member ' + String(number).padStart(2, '0');
+}
+
+function statusLabel(household) {
+  const label = document.createElement('span');
+  label.className = household.followUp ? 'status follow' : 'status';
+  label.textContent = household.followUp ? 'Follow-up due' : 'Up to date';
+  return label;
+}
+
+function showDetails(household) {
+  selected = household;
+  detailTitle.textContent = household ? 'Household ' + household.id : 'Household details';
+  memberTitle.hidden = !household;
+  members.replaceChildren();
+  if (!household) {
+    detailMeta.textContent = 'Select a household to see its members.';
+    return;
+  }
+  detailMeta.textContent = household.village + ' ';
+  detailMeta.append(statusLabel(household));
+  for (const [number, age] of household.members) {
+    const item = document.createElement('li');
+    const name = document.createElement('span');
+    const years = document.createElement('span');
+    name.textContent = memberName(number);
+    years.textContent = age + ' years';
+    item.append(name, years);
+    members.append(item);
+  }
+}
+
+function renderDirectory() {
+  const query = search.value.trim().toLowerCase();
+  const matches = households.filter(household => {
+    const names = ['Household ' + household.id, ...household.members.map(([number]) => memberName(number))];
+    return (!village.value || village.value === household.village) && names.some(name => name.toLowerCase().includes(query));
+  });
+  if (!matches.includes(selected)) showDetails(matches[0]);
+  count.textContent = matches.length ? matches.length + (matches.length === 1 ? ' household' : ' households') : 'No matching households.';
+  records.replaceChildren();
+  for (const household of matches) {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    const description = document.createElement('span');
+    const name = document.createElement('strong');
+    const subtitle = document.createElement('small');
+    button.type = 'button';
+    button.className = 'record';
+    button.setAttribute('aria-pressed', household === selected);
+    name.textContent = 'Household ' + household.id;
+    subtitle.textContent = household.village + ' · ' + household.members.length + ' members';
+    description.append(name, subtitle);
+    button.append(description, statusLabel(household));
+    button.addEventListener('click', () => {
+      records.querySelector('[aria-pressed="true"]')?.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+      showDetails(household);
+    });
+    item.append(button);
+    records.append(item);
+  }
+}
+
+for (const name of new Set(households.map(household => household.village))) {
+  const option = document.createElement('option');
+  option.value = name;
+  option.textContent = name;
+  village.append(option);
+}
+document.querySelector('#family-total').textContent = households.length;
+document.querySelector('#member-total').textContent = households.reduce((total, household) => total + household.members.length, 0);
+document.querySelector('#followup-total').textContent = households.filter(household => household.followUp).length;
+search.addEventListener('input', renderDirectory);
+village.addEventListener('change', renderDirectory);
+showDetails(selected);
+renderDirectory();
+</script>
+</body>
+</html>
